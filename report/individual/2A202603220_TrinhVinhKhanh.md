@@ -1,4 +1,4 @@
-# Báo cáo Day 14 — <Họ và tên> — <MSSV>
+# Báo cáo Day 14 — Trịnh Vinh Khánh — 2A202603220
 
 > Sao chép file này thành `report/individual/<MSSV>_<HoTen>.md` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
 
@@ -41,5 +41,7 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d1
 - Loại box tốn công sửa nhất ở tập B: ...
 
 ## 5. Giới hạn
-
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Model học trên KITTI (LiDAR 64 tia, chỉ nhìn phía trước, 3 lớp), trong khi VF là dữ liệu khác. Model không biết Truck/Bus và bỏ sót nhiều Pedestrian/Cyclist.
+- Tập tune chỉ có 3 frame, nên cấu hình "tốt nhất" có thể chỉ khớp với các frame đó.
+Chi phí 0.3·xóa + 1.0·thêm + 0.5·sửa là một công thức ước lượng, không phải thời gian sửa thật. Ngưỡng ghép (BEV IoU ≥ 0.3, lệch tâm 0.3 m, v.v.) cũng là lựa chọn tùy ý.
+- Số liệu chỉ tính trong bán kính 50 m.
